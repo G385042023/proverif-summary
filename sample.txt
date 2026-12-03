@@ -1,0 +1,7 @@
+Hello from the input file
+This is the second line.
+This is the second line.
+RESULT example is true.
+RESULT example is false.
+NOTE example is true.
+RESULT example cannot be proved.
