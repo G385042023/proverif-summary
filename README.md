@@ -1,5 +1,5 @@
 # proverif-summary
-卒業研究で扱ったProVerifの検証ログを集計するために、C言語で作成したコマンドラインツールです。各クエリの判定を true、false、cannot be proved に分類し、補足の結果行は別に数えられるようにしました。研究で得た2件のログを使い、総行数を awk の出力と、判定の内訳をProVerifの検証サマリーと照合しました。
+卒業研究で扱ったProVerifの検証ログを集計するために、C言語で作成したコマンドラインツールです。各クエリの判定を true、false、cannot be proved に分類し、補足の結果行は別に数えられるようにしました。研究で得た2件のログを使い、総行数を awk の出力と、判定の内訳をProVerifの検証ログと照合しました。
 # ProVerif Log Summary
 
 A small C command-line tool that summarises query results in ProVerif logs. I built it while learning C and tested it on logs from my undergraduate research on KEM-based security protocols.
@@ -37,6 +37,7 @@ To analyse another log, pass its path as the argument:
 The first version used `fgets` with a 256-byte buffer. It counted 1,429 lines in a log where `awk` counted 1,422. Long lines spanned multiple reads, and the program incremented the counter after each read. Switching to `getline` fixed the overcount.
 
 I checked the revised line counts against `awk` and the query counts against ProVerif’s verification summary for two logs:
+The table below reports results from two research logs. To try the tool, run ./summary sample.txt with the sample input included in this repository.
 
 | Log | Lines | Queries | True | False | Cannot be proved | Supplementary |
 |---|---:|---:|---:|---:|---:|---:|
